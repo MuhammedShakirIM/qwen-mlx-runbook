@@ -4,7 +4,7 @@ baseline_commit: 74ffb0c1610c60bacb0c8f563916646d26ff0fea
 
 # Story 1.1: Local MLX Qwen Model Bootstrap
 
-Status: ready-for-dev
+Status: review
 
 ## Story
 
@@ -66,35 +66,35 @@ so that the story finishes with a working local model prompt surface without com
   - [x] If `mlx_lm` is installed locally, run `mlx_lm --help` or equivalent to confirm the command exists.
   - [x] Confirmed the original lightweight bootstrap did not download the model before the story was revised to require actual bring-up.
 
-- [ ] Add autonomous bring-up helpers for actual local prompting. (AC: 1, 6, 7, 8, 9)
-  - [ ] Add `scripts/prompt-qwen-mlx.sh` for a non-interactive prompt against the default model.
-  - [ ] Add `scripts/bring-up-qwen-mlx.sh` that checks `mlx_lm`, runs a short prompt to trigger/download/verify the model, starts `mlx_lm.server`, writes ignored runtime logs/pid files, and prints the local server URL.
-  - [ ] Update README and `docs/local-mlx-qwen.md` so the primary quickstart is the autonomous bring-up path, not only manual instructions.
-  - [ ] Keep the direct underlying `mlx_lm` commands visible in docs and scripts.
+- [x] Add autonomous bring-up helpers for actual local prompting. (AC: 1, 6, 7, 8, 9)
+  - [x] Add `scripts/prompt-qwen-mlx.sh` for a non-interactive prompt against the default model.
+  - [x] Add `scripts/bring-up-qwen-mlx.sh` that checks `mlx_lm`, runs a short prompt to trigger/download/verify the model, starts `mlx_lm.server`, writes ignored runtime logs/pid files, and prints the local server URL.
+  - [x] Update README and `docs/local-mlx-qwen.md` so the primary quickstart is the autonomous bring-up path, not only manual instructions.
+  - [x] Keep the direct underlying `mlx_lm` commands visible in docs and scripts.
 
-- [ ] Install `mlx-lm` locally if it is missing. (AC: 6, 11)
-  - [ ] Check whether `mlx_lm`, `mlx_lm.chat`, and `mlx_lm.server` are available.
-  - [ ] If missing, run `uv tool install mlx-lm`.
-  - [ ] If `uv tool install mlx-lm` is unavailable or fails for non-network reasons, create an ignored local venv with `python3 -m venv .venv`, activate it, and run `python -m pip install mlx-lm`.
-  - [ ] Record the installed command path and `mlx_lm --help` or equivalent availability check in the Dev Agent Record.
+- [x] Install `mlx-lm` locally if it is missing. (AC: 6, 11)
+  - [x] Check whether `mlx_lm`, `mlx_lm.chat`, and `mlx_lm.server` are available.
+  - [x] If missing, run `uv tool install mlx-lm`.
+  - [x] If `uv tool install mlx-lm` is unavailable or fails for non-network reasons, create an ignored local venv with `python3 -m venv .venv`, activate it, and run `python -m pip install mlx-lm`.
+  - [x] Record the installed command path and `mlx_lm --help` or equivalent availability check in the Dev Agent Record.
 
-- [ ] Intentionally download and smoke-test the default Qwen model. (AC: 2, 3, 7, 8, 11)
-  - [ ] Confirm there is sufficient local disk space for roughly 17-20 GB plus cache overhead before starting the download.
-  - [ ] Run a non-interactive prompt command against `mlx-community/Qwen3-30B-A3B-4bit` to trigger model download and verify generation.
-  - [ ] Use a tiny prompt and limited token count so the verification is fast after download.
-  - [ ] Record the prompt command and a short response summary in the Dev Agent Record.
+- [x] Intentionally download and smoke-test the default Qwen model. (AC: 2, 3, 7, 8, 11)
+  - [x] Confirm there is sufficient local disk space for roughly 17-20 GB plus cache overhead before starting the download.
+  - [x] Run a non-interactive prompt command against `mlx-community/Qwen3-30B-A3B-4bit` to trigger model download and verify generation.
+  - [x] Use a tiny prompt and limited token count so the verification is fast after download.
+  - [x] Record the prompt command and a short response summary in the Dev Agent Record.
 
-- [ ] Start and verify server mode for final user prompting. (AC: 7, 8, 9, 11)
-  - [ ] Start `mlx_lm.server --model mlx-community/Qwen3-30B-A3B-4bit` in the background.
-  - [ ] Store runtime log and pid files under an ignored runtime path such as `artifacts/runtime/`.
-  - [ ] Verify the server with a minimal curl request to `http://127.0.0.1:8080/v1/chat/completions`.
-  - [ ] Leave the server running if verification succeeds, and record the server URL, pid file, and log file in the Dev Agent Record.
-  - [ ] If port `8080` is occupied, choose another available local port supported by `mlx_lm.server` and document the actual URL.
+- [x] Start and verify server mode for final user prompting. (AC: 7, 8, 9, 11)
+  - [x] Start `mlx_lm.server --model mlx-community/Qwen3-30B-A3B-4bit` in the background.
+  - [x] Store runtime log and pid files under an ignored runtime path such as `artifacts/runtime/`.
+  - [x] Verify the server with a minimal curl request to `http://127.0.0.1:8080/v1/chat/completions`.
+  - [x] Leave the server running if verification succeeds, and record the server URL, pid file, and log file in the Dev Agent Record.
+  - [x] If port `8080` is occupied, choose another available local port supported by `mlx_lm.server` and document the actual URL.
 
-- [ ] Verify git hygiene after actual model bring-up. (AC: 4, 5, 10)
-  - [ ] Run `git status --short` and confirm no downloaded weights, caches, logs, pid files, venv contents, or env files are tracked.
-  - [ ] Run `git check-ignore` against representative generated files, including `artifacts/runtime/qwen-mlx-server.log`, `artifacts/runtime/qwen-mlx-server.pid`, `model.safetensors`, `model.gguf`, `.cache/huggingface/hub/example`, and `.venv/bin/python`.
-  - [ ] Confirm only lightweight docs/scripts/story changes are intended for git.
+- [x] Verify git hygiene after actual model bring-up. (AC: 4, 5, 10)
+  - [x] Run `git status --short` and confirm no downloaded weights, caches, logs, pid files, venv contents, or env files are tracked.
+  - [x] Run `git check-ignore` against representative generated files, including `artifacts/runtime/qwen-mlx-server.log`, `artifacts/runtime/qwen-mlx-server.pid`, `model.safetensors`, `model.gguf`, `.cache/huggingface/hub/example`, and `.venv/bin/python`.
+  - [x] Confirm only lightweight docs/scripts/story changes are intended for git.
 
 ## Dev Notes
 
@@ -167,7 +167,7 @@ Keep implementation lightweight. Do not introduce app frameworks, package manage
 
 ### Agent Model Used
 
-TBD by dev agent
+GPT-5 Codex
 
 ### Debug Log References
 
@@ -177,6 +177,20 @@ TBD by dev agent
 - 2026-06-30: Verified shell syntax with `sh -n` for all helper scripts.
 - 2026-06-30: Verified helper scripts fail clearly when `mlx_lm.chat` or `mlx_lm.server` is not installed.
 - 2026-06-30: `mlx_lm` / `mlx_lm.chat` not installed locally, so local command help check was not applicable.
+- 2026-06-30: Added `scripts/prompt-qwen-mlx.sh` and `scripts/bring-up-qwen-mlx.sh`; updated README and `docs/local-mlx-qwen.md` so autonomous bring-up is the primary quickstart while direct `mlx_lm` commands remain visible.
+- 2026-06-30: Confirmed pre-install command checks failed for `mlx_lm`, `mlx_lm.generate`, `mlx_lm.chat`, and `mlx_lm.server`; disk check showed 626 GiB available on the repo volume.
+- 2026-06-30: Ran `uv tool install mlx-lm`; installed `mlx-lm==0.31.3`, `mlx==0.31.2`, and 18 executables under `/Users/shakir/.local/bin/`.
+- 2026-06-30: Verified installed paths: `/Users/shakir/.local/bin/mlx_lm`, `/Users/shakir/.local/bin/mlx_lm.generate`, `/Users/shakir/.local/bin/mlx_lm.chat`, and `/Users/shakir/.local/bin/mlx_lm.server`.
+- 2026-06-30: `mlx_lm --help` succeeded outside the sandbox and listed supported subcommands including `generate`, `chat`, and `server`.
+- 2026-06-30: Ran `mlx_lm.generate --model mlx-community/Qwen3-30B-A3B-4bit --prompt "Reply with one short sentence." --max-tokens 64`; Hugging Face fetched 12 files, generation completed with 14 prompt tokens, 64 generated tokens, and 17.224 GB peak memory.
+- 2026-06-30: Ran `scripts/bring-up-qwen-mlx.sh`; cached model fetch completed, prompt smoke test completed, and the helper verified one `POST /v1/chat/completions` response with HTTP 200.
+- 2026-06-30: The command runner reaped the helper-started background child after script exit, so the final persistent server was launched with `launchctl submit` using `/Users/shakir/.local/bin/mlx_lm.server --model mlx-community/Qwen3-30B-A3B-4bit --host 127.0.0.1 --port 8080`.
+- 2026-06-30: Verified persistent server process pid `54397` listening on `127.0.0.1:8080`; wrote `artifacts/runtime/qwen-mlx-server.pid` and used `artifacts/runtime/qwen-mlx-server.log`.
+- 2026-06-30: Ran `scripts/check-mlx-server.sh`; `/v1/chat/completions` returned a response for model `mlx-community/Qwen3-30B-A3B-4bit` with `system_fingerprint` `0.31.3-0.31.2-macOS-26.5.1-arm64-arm-64bit-Mach-O-applegpu_g13s`.
+- 2026-06-30: Verified shell syntax with `sh -n` for all helper scripts, including the new prompt and bring-up scripts.
+- 2026-06-30: Verified ignore coverage with `git check-ignore artifacts/runtime/qwen-mlx-server.log artifacts/runtime/qwen-mlx-server.pid model.safetensors model.gguf .cache/huggingface/hub/example .venv/bin/python`.
+- 2026-06-30: Verified `git status --short` showed only lightweight docs/scripts/story changes and no downloaded model weights, caches, logs, pid files, venv contents, or env files.
+- 2026-06-30: Verified `git diff --check` passed.
 
 ### Completion Notes List
 
@@ -184,6 +198,11 @@ TBD by dev agent
 - Added small executable helper scripts for chat, server startup, and server verification; scripts expose model/host overrides and do not hide the direct `mlx_lm` commands documented in the guide.
 - Added `.gitignore` protection for local Python environments, Hugging Face/MLX caches, model weights, runtime files, and local env files.
 - Confirmed the original lightweight bootstrap implementation used only docs/scripts/configuration and did not download model artifacts before this story was revised for actual bring-up.
+- Added autonomous prompt and bring-up helpers for `mlx-community/Qwen3-30B-A3B-4bit`; the bring-up helper runs a short `mlx_lm.generate` prompt, starts `mlx_lm.server`, writes ignored runtime log/pid files, and verifies `/v1/chat/completions`.
+- Installed `mlx-lm` with the preferred `uv tool install mlx-lm` path and confirmed the installed CLI command surface.
+- Intentionally downloaded the default Qwen model from Hugging Face by running the required non-interactive prompt; generation completed successfully with 17.224 GB peak memory.
+- Started and verified a local server at `http://127.0.0.1:8080`; final persistent process is pid `54397`, with runtime files in `artifacts/runtime/`.
+- Confirmed git hygiene after real bring-up: generated runtime files and representative model/cache/env artifacts are ignored, and only lightweight docs/scripts/story files are intended for git.
 
 ### File List
 
@@ -193,9 +212,12 @@ TBD by dev agent
 - `scripts/chat-qwen-mlx.sh`
 - `scripts/serve-qwen-mlx.sh`
 - `scripts/check-mlx-server.sh`
+- `scripts/prompt-qwen-mlx.sh`
+- `scripts/bring-up-qwen-mlx.sh`
 - `_bmad-output/implementation-artifacts/1-1-local-mlx-qwen-model-bootstrap.md`
 
 ### Change Log
 
 - 2026-06-30: Implemented local MLX Qwen bootstrap documentation, helper scripts, artifact ignore rules, and verification notes.
 - 2026-06-30: Revised story scope to require autonomous local install, intentional model download, prompt smoke test, server startup, server verification, and final prompt-ready state.
+- 2026-06-30: Completed autonomous bring-up implementation, installed `mlx-lm`, downloaded and smoke-tested `mlx-community/Qwen3-30B-A3B-4bit`, verified local server mode, and validated git artifact hygiene.

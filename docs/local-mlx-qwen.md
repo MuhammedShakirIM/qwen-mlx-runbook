@@ -51,6 +51,44 @@ mlx_lm --help
 If you installed inside `.venv`, activate the virtual environment before
 running the remaining commands.
 
+## Primary Autonomous Bring-up
+
+Run the bring-up helper to trigger the first model download, verify a
+short prompt, start server mode, and confirm the OpenAI-compatible local
+endpoint:
+
+```sh
+scripts/bring-up-qwen-mlx.sh
+```
+
+On first use, this downloads model artifacts from the Hugging Face model
+repository for `mlx-community/Qwen3-30B-A3B-4bit`. The helper writes
+runtime files under `artifacts/runtime/`, which is ignored by git:
+
+```text
+artifacts/runtime/qwen-mlx-server.log
+artifacts/runtime/qwen-mlx-server.pid
+```
+
+After successful verification, the local server is available at:
+
+```text
+http://127.0.0.1:8080
+```
+
+The helper keeps the underlying commands simple and visible:
+
+```sh
+mlx_lm.generate --model mlx-community/Qwen3-30B-A3B-4bit --prompt "Reply with one short sentence." --max-tokens 64
+mlx_lm.server --model mlx-community/Qwen3-30B-A3B-4bit --host 127.0.0.1 --port 8080
+```
+
+If port `8080` is already occupied, choose another local port:
+
+```sh
+QWEN_MLX_PORT=8081 scripts/bring-up-qwen-mlx.sh
+```
+
 ## Run Interactive Chat
 
 Start chat mode with the default general assistant model:
@@ -107,6 +145,18 @@ Interactive chat:
 scripts/chat-qwen-mlx.sh
 ```
 
+One-shot prompt:
+
+```sh
+scripts/prompt-qwen-mlx.sh
+```
+
+Autonomous prompt, server start, and server verification:
+
+```sh
+scripts/bring-up-qwen-mlx.sh
+```
+
 Local server:
 
 ```sh
@@ -124,6 +174,7 @@ Each script accepts environment variable overrides:
 ```sh
 QWEN_MLX_MODEL=mlx-community/Qwen3-Coder-30B-A3B-Instruct-4bit scripts/chat-qwen-mlx.sh
 QWEN_MLX_HOST=http://127.0.0.1:8080 scripts/check-mlx-server.sh
+QWEN_MLX_PORT=8081 scripts/bring-up-qwen-mlx.sh
 ```
 
 ## Git and Artifact Policy
